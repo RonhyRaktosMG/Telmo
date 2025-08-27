@@ -1,0 +1,27 @@
+#!/bin/bash
+# pico_tts.agi - AGI pour Asterisk utilisant Pico TTS
+
+# Lecture des variables AGI
+while read line; do
+    [[ "$line" == "" ]] && break
+    # On peut parser les variables si besoin
+done
+
+# Récupération du texte à dire
+TEXT=$(echo "$AGI_ARG_1")  # Exemple : on passe le texte en premier argument
+
+# Fichier temporaire
+TMP_WAV="/tmp/agi_pico_$$.wav"
+
+# Génération du fichier audio avec Pico TTS
+pico2wave -w "$TMP_WAV" "$TEXT"
+
+# Lecture du fichier dans Asterisk
+echo "STREAM FILE $TMP_WAV \"\""  # STREAM FILE sans extension
+read -r response
+
+# Nettoyage du fichier temporaire
+rm -f "$TMP_WAV"
+
+# Fin de l'AGI
+echo "SET VARIABLE AGI_RESULT 1"

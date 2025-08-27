@@ -1,0 +1,115 @@
+{% extends "telmo_accounts/base.html" %}
+{% block content %}
+<style>
+    body {
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 10px;
+        min-height: 100vh;
+        min-width: 100vw;
+    }
+
+    .sip-card {
+        background: #011465;
+        color: #fff;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 100%;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        text-align: left;
+        margin: auto;
+    }
+
+    .sip-card h2 {
+        color: #fedc00;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .sip-card .badge-credit {
+        background-color: #fedc00;
+        color: #011465;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-weight: bold;
+        font-size: 1.2em;
+    }
+
+    .sip-card .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .sip-card .info-label {
+        font-weight: bold;
+        color: #fedc00;
+    }
+
+    .sip-card .btn-recharge {
+        background-color: #fedc00;
+        color: #011465;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .sip-card .btn-recharge:hover {
+        background-color: #036536;
+        color: #fff;
+    }
+</style>
+
+<div class="sip-card">
+    <h2>Compte {{ account.name }}</h2>
+
+    <div class="info-row">
+        <span class="info-label">Crédit :</span>
+        <span class="badge-credit">{{ account.credit }} Ar</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">CallerID :</span>
+        <span>{{ account.callerid|default:"-" }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Context :</span>
+        <span>{{ account.context }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Type :</span>
+        <span>{{ account.type }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Host :</span>
+        <span>{{ account.host }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">IP :</span>
+        <span>{{ account.ipaddr|default:"-" }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Port :</span>
+        <span>{{ account.port|default:"-" }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">RegSeconds :</span>
+        <span>{{ account.regseconds }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">NAT :</span>
+        <span>{{ account.nat }}</span>
+    </div>
+
+    <a href="{% url 'telmo_accounts:add_credit' account.pk %}" class="btn-recharge">Recharger</a>
+</div>
+{% endblock %}
